@@ -192,7 +192,7 @@ export function ChatWidget({
   const accentGold = accent.gold || '#F5C84B';
   const accentBlue = accent.blue || '#4B7CFF';
   
-  // Welcome message shown on first open
+  // Welcome message shown when panel opens and there are no messages yet
   const welcomeMessage = `Welcome to TradersUtopia Support!
 
 I can help you with:
@@ -205,19 +205,8 @@ I can help you with:
 
 Use the buttons below or just type your question!`;
   
-  const getInitialMessages = (): Message[] => {
-    try {
-      const welcomeShown = localStorage.getItem('tu-chat-welcome-shown');
-      if (!welcomeShown) {
-        localStorage.setItem('tu-chat-welcome-shown', 'true');
-        return [{ id: generateId(), text: welcomeMessage, type: 'assistant' }];
-      }
-    } catch {}
-    return [];
-  };
-  
   const [isOpen, setIsOpen] = useState(() => getPanelState());
-  const [messages, setMessages] = useState<Message[]>(() => getInitialMessages());
+  const [messages, setMessages] = useState<Message[]>([]);
   const [inputValue, setInputValue] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   
@@ -255,6 +244,18 @@ Use the buttons below or just type your question!`;
       scrollToBottom();
     }
   }, [messages, scrollToBottom]);
+
+  // Show welcome when panel opens and there are no messages yet
+  useEffect(() => {
+    if (isOpen) {
+      setMessages((prev) => {
+        if (prev.length === 0) {
+          return [{ id: generateId(), text: welcomeMessage, type: 'assistant' }];
+        }
+        return prev;
+      });
+    }
+  }, [isOpen]);
 
   // Focus input when opened
   useEffect(() => {

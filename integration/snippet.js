@@ -838,21 +838,13 @@
   }
 
   // Toggle panel open/closed
-  // Welcome message (shown on first open)
+  // Welcome message (shown when panel opens and there are no messages yet)
   var welcomeMessage = 'Welcome to TradersUtopia Support!\n\nI can help you with:\n- Cancel your subscription\n- View pricing\n- What\'s included in the membership\n- Platform features & schedule\n- Track record & results\n- Sign in / Sign up help\n\nUse the buttons below or just type your question!';
-  var welcomeShownKey = 'tu-chat-welcome-shown';
   
   function showWelcomeIfNeeded() {
-    try {
-      if (!localStorage.getItem(welcomeShownKey) && messages.children.length === 0) {
-        addMessage(welcomeMessage, 'assistant', false);
-        localStorage.setItem(welcomeShownKey, 'true');
-      }
-    } catch (e) {
-      // If no messages, still show welcome
-      if (messages.children.length === 0) {
-        addMessage(welcomeMessage, 'assistant', false);
-      }
+    // Show welcome whenever the chat is empty (no localStorage — so it shows every time they open with an empty thread)
+    if (messages.children.length === 0) {
+      addMessage(welcomeMessage, 'assistant', false);
     }
   }
   
