@@ -1,0 +1,30 @@
+# Dependencies
+node_modules
+
+# Build output (we build in Docker)
+dist
+
+# Environment files (secrets)
+.env
+.env.*
+!.env.example
+
+# Git
+.git
+.gitignore
+
+# IDE
+.vscode
+.idea
+
+# Logs
+*.log
+npm-debug.log*
+
+# Test files
+coverage
+*.test.ts
+*.spec.ts
+
+# Documentation (not needed in image)
+README.md

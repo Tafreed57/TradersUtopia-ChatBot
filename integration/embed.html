@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TradersUtopia Chat Widget Demo</title>
+  <style>
+    /* Demo page styles - simulating TradersUtopia dark theme */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: linear-gradient(135deg, #050612 0%, #0A1628 50%, #070B1A 100%);
+      min-height: 100vh;
+      color: #EAF0FF;
+    }
+    .demo-container {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 60px 24px;
+    }
+    .demo-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      background: rgba(245, 200, 75, 0.1);
+      border: 1px solid rgba(245, 200, 75, 0.3);
+      border-radius: 20px;
+      font-size: 13px;
+      color: #F5C84B;
+      margin-bottom: 24px;
+    }
+    .demo-badge::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      background: #22C55E;
+      border-radius: 50%;
+      box-shadow: 0 0 8px rgba(34, 197, 94, 0.6);
+    }
+    h1 {
+      font-size: 42px;
+      font-weight: 700;
+      margin-bottom: 16px;
+      background: linear-gradient(135deg, #F5C84B 0%, #FFD866 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .subtitle {
+      font-size: 18px;
+      color: #A9B4D0;
+      margin-bottom: 40px;
+      line-height: 1.6;
+    }
+    .demo-card {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 24px;
+    }
+    .demo-card h2 {
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 12px;
+      color: #EAF0FF;
+    }
+    .demo-card p {
+      font-size: 14px;
+      color: #A9B4D0;
+      line-height: 1.6;
+    }
+    code {
+      background: rgba(75, 124, 255, 0.15);
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-family: 'SF Mono', Monaco, monospace;
+      font-size: 13px;
+      color: #7EB3FF;
+    }
+    pre {
+      background: rgba(0, 0, 0, 0.3);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+      padding: 16px;
+      overflow-x: auto;
+      margin-top: 12px;
+    }
+    pre code {
+      background: none;
+      padding: 0;
+      color: #A9B4D0;
+    }
+    .highlight {
+      color: #F5C84B;
+    }
+    .arrow {
+      display: inline-block;
+      margin-left: 8px;
+      color: #4B7CFF;
+    }
+  </style>
+</head>
+<body>
+  <div class="demo-container">
+    <div class="demo-badge">Widget Demo Active</div>
+    
+    <h1>TradersUtopia Chat Widget</h1>
+    <p class="subtitle">
+      This page demonstrates the premium AI chat widget. Click the golden chat button 
+      in the bottom-right corner to open it. The widget is designed to match the 
+      TradersUtopia visual identity.
+    </p>
+
+    <div class="demo-card">
+      <h2>Quick Setup</h2>
+      <p>
+        Configure the widget by setting <code>window.TradersUtopiaChat.baseUrl</code> 
+        to your deployed service URL before loading the script.
+      </p>
+      <pre><code>&lt;script&gt;
+  window.TradersUtopiaChat = {
+    baseUrl: "<span class="highlight">https://chat-api.tradersutopia.com</span>",
+    title: "TradersUtopia Assistant"
+  };
+&lt;/script&gt;
+&lt;script src="snippet.js"&gt;&lt;/script&gt;</code></pre>
+    </div>
+
+    <div class="demo-card">
+      <h2>Customizing Colors</h2>
+      <p>
+        Override the accent colors to match your brand:
+      </p>
+      <pre><code>window.TradersUtopiaChat = {
+  baseUrl: "https://...",
+  accent: {
+    gold: "<span class="highlight">#F5C84B</span>",  // Button & highlights
+    blue: "<span class="highlight">#4B7CFF</span>"   // User message accent
+  }
+};</code></pre>
+    </div>
+
+    <div class="demo-card">
+      <h2>Try It <span class="arrow">→</span></h2>
+      <p>
+        Click the chat button in the bottom-right corner to interact with the widget.
+        This demo uses <code>localhost:3000</code> — make sure your backend is running.
+      </p>
+    </div>
+
+    <div class="demo-card">
+      <h2>Keyboard Shortcuts</h2>
+      <p>
+        <strong>Enter</strong> — Send message<br>
+        <strong>Shift+Enter</strong> — New line (multiline input)<br>
+        <strong>Escape</strong> — Close chat panel
+      </p>
+    </div>
+
+    <div class="demo-card">
+      <h2>Test Features</h2>
+      <p>
+        <strong>Multiline:</strong> Try pressing Shift+Enter to add multiple lines.<br>
+        <strong>Retry:</strong> Disconnect your backend and send a message to see the retry button.<br>
+        <strong>Persist:</strong> Refresh the page — the panel stays open if it was open before.
+      </p>
+    </div>
+  </div>
+
+  <!-- ================================================================
+       CHAT WIDGET CONFIGURATION
+       ================================================================
+       IMPORTANT: Set your deployed service URL below.
+       For local testing, use http://localhost:3000
+       For production, use your deployed URL (e.g., https://chat-api.tradersutopia.com)
+       ================================================================ -->
+  <script>
+    window.TradersUtopiaChat = {
+      baseUrl: "http://localhost:3000",   // <-- CHANGE THIS to your deployed URL
+      title: "TradersUtopia Assistant",
+      // accent: { gold: "#F5C84B", blue: "#4B7CFF" }  // Optional: customize colors
+    };
+  </script>
+  <script src="snippet.js"></script>
+
+</body>
+</html>
